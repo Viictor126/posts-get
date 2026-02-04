@@ -1,0 +1,29 @@
+<!-- Anchor link to navigate back to the posts list page -->
+<!-- routerLink="/posts": navigates to the /posts route when clicked -->
+<a routerLink="/posts" class="link">← Volve</a>
+
+<!-- @if directive: conditionally renders this section if post$ emits a value -->
+<!-- post$ | async: subscribes to the Observable and unwraps the post object -->
+<!-- as p: assigns the emitted post value to the variable 'p' for use in the template -->
+@if (post$ | async; as p){
+    <!-- Section element containing the post details -->
+    <section>
+        <!-- Heading displaying the title of the post -->
+        <h2>{{ p.title }}</h2>
+        <!-- Paragraph displaying the body/content of the post -->
+        <p>{{ p.body }}</p>
+
+        <!-- Paragraph with metadata about the post (ID and User ID) -->
+        <p class="meta">
+            <!-- Display the post's unique ID -->
+            <b>ID:</b> {{ p.id }} · 
+            <!-- Display the ID of the user who created this post -->
+            <b>User:</b> {{ p.userId }}
+        </p>
+    </section>
+}
+<!-- @else directive: displays this block if post$ is still loading or has no value -->
+@else{
+    <!-- Loading message displayed while the post data is being fetched from the API -->
+    <p>Cargando...</p>
+}

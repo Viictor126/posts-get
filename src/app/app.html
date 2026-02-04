@@ -1,6 +1,11 @@
+<!-- Main heading of the application -->
 <h1>Listado de Posts</h1>
+<!-- Subheading describing the type of HTTP request and Angular version used -->
 <p>Get básico · Angular moderno</p>
 
+<!-- Commented out old code: this was the original template before routing was implemented -->
+<!-- The list here was replaced with routing to separate components -->
+<!--
 <ul>
   @for (post of posts$ | async; track post.id) {
     <li>
@@ -11,5 +16,9 @@
     <li>No hay posts</li>
   }
 </ul>
+-->
 
+<!-- RouterOutlet: placeholder where routed components will be rendered -->
+<!-- This directive displays the component associated with the current route -->
+<!-- For example: PostsListComponent displays at /posts, PostDetailComponent at /posts/:id -->
 <router-outlet />

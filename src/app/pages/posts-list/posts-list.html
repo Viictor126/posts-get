@@ -1,0 +1,22 @@
+<!-- Paragraph displaying the component status/title -->
+<p>posts-list works!</p>
+
+<!-- Unordered list that displays all posts -->
+<ul>
+    <!-- @for directive: loops through each post in the posts$ Observable stream -->
+    <!-- posts$ | async: subscribes to the Observable and unwraps the post array -->
+    <!-- track p.id: performance optimization to identify unique items in the list -->
+    @for (p of posts$ | async ; track p.id){
+        <!-- List item for each individual post -->
+        <li>
+            <!-- Anchor tag with routerLink for navigation to post detail page -->
+            <!-- [routerLink]="['/posts', p.id]": navigates to /posts/{id} when clicked -->
+            <a [routerLink]="['/posts', p.id]"> {{ p.title }} </a>
+        </li>
+    }
+    <!-- @empty directive: displays this block when the posts$ Observable is empty -->
+    @empty{
+        <!-- List item displayed when no posts are available -->
+        <li>No hay posts</li>
+    }
+</ul>
