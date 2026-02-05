@@ -38,4 +38,18 @@ export class PostsService {
     // Make a GET request to the URL with the specific post ID appended and cast response as Post
     return this.http.get<Post>(`${this.url}/${id}`);
   }
+  // Deletes a post by its ID
+  delete(id: number) {
+    // Make a DELETE request to the URL with the specific post ID appended
+    return this.http.delete<void>(`${this.url}/${id}`);
+  }
+  // Creates a new post
+  create(post: Post) {
+    // Make a POST request to the URL with the post data in the request body
+    return this.http.post<Post>(this.url, post);
+  }
+  // Updates an existing post by its ID
+  update(id: number, post: Post) {
+  return this.http.put<Post>(`${this.url}/${id}`, post);
+}
 }

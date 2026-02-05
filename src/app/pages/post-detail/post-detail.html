@@ -20,6 +20,15 @@
             <!-- Display the ID of the user who created this post -->
             <b>User:</b> {{ p.userId }}
         </p>
+
+        <!-- Button to delete the current post -->
+        <div class="actions">
+            <a class="btn" [routerLink]="['/posts', p.id, 'edit']">Editar</a>
+
+            <button type="button" class="btn danger" (click)="deletePost(p.id)">
+                Borrar
+            </button>
+        </div>
     </section>
 }
 <!-- @else directive: displays this block if post$ is still loading or has no value -->

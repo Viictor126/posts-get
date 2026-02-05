@@ -3,7 +3,7 @@ import { AsyncPipe } from '@angular/common';
 // Import Component decorator to define this as an Angular component
 import { Component } from '@angular/core';
 // Import ActivatedRoute to access route parameters and RouterLink for navigation
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink, Router } from '@angular/router';
 // Import Observable and switchMap operator for handling asynchronous operations
 import { Observable, switchMap } from 'rxjs';
 // Import Post interface to define the Post object structure
@@ -18,7 +18,7 @@ import { PostsListComponent } from "../posts-list/posts-list";
   // Selector used to reference this component in HTML
   selector: 'app-post-detail',
   // Import modules and directives this component uses
-  imports: [RouterLink, AsyncPipe, PostsListComponent],
+  imports: [RouterLink, AsyncPipe],
   // Path to the HTML template file for this component
   templateUrl: './post-detail.html',
   // Path to the CSS stylesheet for this component
@@ -35,6 +35,8 @@ export class PostDetailComponent {
     private route: ActivatedRoute,
     // PostsService provides methods to fetch post data from the API
     private postsService: PostsService
+    // Router to navigate programmatically
+    , private router: Router
   ) {
     // Initialize post$ Observable by extracting the ID from route parameters and fetching the post
     this.post$ = this.route.paramMap.pipe(
@@ -48,5 +50,15 @@ export class PostDetailComponent {
         return this.postsService.getById(id);
       })
     );
+  }
+
+  deletePost(id: number) {
+    const ok = confirm('¿Seguro que quieres borrar este post?');
+    if (!ok) return;
+
+    this.postsService.delete(id).subscribe({
+      next: () => this.router.navigate(['/posts']),
+      error: (e) => console.error('Error borrando:', e),
+    });
   }
 }

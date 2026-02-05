@@ -1,6 +1,21 @@
 <!-- Paragraph displaying the component status/title -->
 <p>posts-list works!</p>
 
+<!-- Anchor link to navigate to the new post creation page -->
+<header class="top">
+  <h1>Posts</h1>
+  <a class="btn" routerLink="/posts/new">+ Nuevo post</a>
+</header>
+
+<div class="search">
+  <input
+    type="text"
+    [formControl]="searchControl"
+    placeholder="Buscar por título o contenido…"
+  />
+</div>
+
+
 <!-- Unordered list that displays all posts -->
 <ul>
     <!-- @for directive: loops through each post in the posts$ Observable stream -->
@@ -12,6 +27,7 @@
             <!-- Anchor tag with routerLink for navigation to post detail page -->
             <!-- [routerLink]="['/posts', p.id]": navigates to /posts/{id} when clicked -->
             <a [routerLink]="['/posts', p.id]"> {{ p.title }} </a>
+            <p class="body">{{ p.body }}</p>
         </li>
     }
     <!-- @empty directive: displays this block when the posts$ Observable is empty -->

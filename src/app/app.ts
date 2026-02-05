@@ -20,7 +20,7 @@ import { RouterOutlet } from '@angular/router';
   // Set to true to indicate this component is standalone (doesn't need NgModule)
   standalone: true,
   // Import modules and directives this component uses
-  imports: [CommonModule, AsyncPipe, RouterOutlet],
+  imports: [CommonModule, RouterOutlet],
   // Path to the HTML template file for this component
   templateUrl: 'app.html',
 })
